@@ -1251,6 +1251,7 @@
             <form
               id="newsForm"
               method="POST"
+              target="_blank"
               action="https://cbdb91c1.sibforms.com/serve/MUIFAEEjFPkz481oIOKE1aHonQfagwu7nQZV5NG-66Nt_r5pOFBPETjlXiGsOxj0wV7jA6qHSV3WGN04bqiixQqt3LR_xtOEEECNvFleftuvWNC5FcNsEr3bg8XTdzekW2Rk26RbT4v_uOxnadEoLRTNqGin7kVu1DBxHnpWj9joS6RTq9T1hqShI4LpU4pmbYlbRJADAPrj1KmfPQ=="
               class="space-y-4"
             >
@@ -1292,6 +1293,7 @@
                 class="hidden"
               />
               <input type="hidden" name="locale" value="en" />
+              <input type="hidden" name="COMPANY:name" value="-" />
               <button
                 type="submit"
                 class="w-full bg-brand hover:bg-brand-dark text-white font-medium py-3.5 rounded-md transition"
@@ -1497,35 +1499,6 @@
           document.getElementById("ok").classList.remove("hidden"),
           window.open(m, "_blank", "noopener"));
       });
-    </script>
-    <script>
-      (function () {
-        const f = document.getElementById("newsForm"),
-          msg = document.getElementById("newsMsg"),
-          btn = f.querySelector("button");
-        function show(text, ok) {
-          msg.textContent = text;
-          msg.className =
-            "text-sm text-center " + (ok ? "text-green-800" : "text-red-600");
-        }
-        f.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          btn.disabled = true;
-          try {
-            const res = await fetch(f.action + "?isAjax=1", {
-              method: "POST",
-              body: new FormData(f),
-            });
-            const data = await res.json();
-            if (!res.ok || data.success === false) throw new Error();
-            f.reset();
-            show("Terima kasih! Cek email kamu.", true);
-          } catch (err) {
-            show("Pendaftaran belum berhasil. Coba lagi.", false);
-          }
-          btn.disabled = false;
-        });
-      })();
     </script>
   </body>
 </html>
